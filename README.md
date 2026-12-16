@@ -122,5 +122,5 @@ Se utilizó **Claude (Anthropic)** como apoyo para configurar el entorno en macO
 
 ## 🔗 Enlaces
 
-- 📦 APK: [Releases](https://github.com/geespino/recetario_flutter/releases)
+- 📦 APK: [Recetario v1.0.0](https://github.com/geespino/recetario_flutter/releases/tag/v1.0.0)
 - 🎬 Video demo: *(agregar enlace)*

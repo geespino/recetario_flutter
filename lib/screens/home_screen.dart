@@ -3,17 +3,24 @@ import 'package:material_ui/material_ui.dart';
 import '../models/meal.dart';
 import '../services/favorites_service.dart';
 import '../services/meal_service.dart';
+import '../services/theme_service.dart';
 import '../widgets/meal_card.dart';
 import '../widgets/search_form.dart';
 import '../widgets/state_views.dart';
 import 'detail_screen.dart';
 import 'favorites_screen.dart';
+import 'settings_screen.dart';
 
 /// Pantalla principal: lista de recetas obtenidas de la API.
 class HomeScreen extends StatefulWidget {
   final FavoritesService favorites;
+  final ThemeService themeService;
 
-  const HomeScreen({super.key, required this.favorites});
+  const HomeScreen({
+    super.key,
+    required this.favorites,
+    required this.themeService,
+  });
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -74,6 +81,17 @@ class _HomeScreenState extends State<HomeScreen> {
             tooltip: 'Mis favoritos',
             icon: const Icon(Icons.favorite),
             onPressed: _openFavorites,
+          ),
+          IconButton(
+            tooltip: 'Ajustes',
+            icon: const Icon(Icons.settings),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) =>
+                    SettingsScreen(themeService: widget.themeService),
+              ),
+            ),
           ),
         ],
       ),

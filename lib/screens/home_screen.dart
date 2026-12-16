@@ -4,6 +4,7 @@ import '../models/meal.dart';
 import '../services/favorites_service.dart';
 import '../services/meal_service.dart';
 import '../widgets/meal_card.dart';
+import '../widgets/search_form.dart';
 import '../widgets/state_views.dart';
 import 'detail_screen.dart';
 import 'favorites_screen.dart';
@@ -21,18 +22,25 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final _service = MealService();
   late Future<List<Meal>> _mealsFuture;
+  String _query = '';
 
   @override
   void initState() {
     super.initState();
-    _mealsFuture = _service.searchMeals('');
+    _mealsFuture = _service.searchMeals(_query);
   }
 
-  /// Vuelve a pedir los datos (botón Reintentar).
-  void _reload() {
+  /// Vuelve a pedir los datos (botón Reintentar y pull-to-refresh).
+  Future<void> _reload() async {
     setState(() {
-      _mealsFuture = _service.searchMeals('');
+      _mealsFuture = _service.searchMeals(_query);
     });
+    await _mealsFuture.catchError((_) => <Meal>[]);
+  }
+
+  void _search(String query) {
+    _query = query;
+    _reload();
   }
 
   /// Navega al detalle pasando la receta seleccionada.
@@ -69,23 +77,33 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-      body: FutureBuilder<List<Meal>>(
-        future: _mealsFuture,
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const LoadingView();
-          }
-          if (snapshot.hasError) {
-            return ErrorView(
-              message: snapshot.error.toString(),
-              onRetry: _reload,
-            );
-          }
-          final meals = snapshot.data ?? [];
-          if (meals.isEmpty) {
-            return const EmptyView(message: 'No se encontraron recetas.');
-          }
-          return ListView.builder(
+      body: Column(
+        children: [
+          SearchForm(onSearch: _search, onClear: () => _search('')),
+          Expanded(child: _buildList()),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildList() {
+    return FutureBuilder<List<Meal>>(
+      future: _mealsFuture,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const LoadingView();
+        }
+        if (snapshot.hasError) {
+          return ErrorView(message: snapshot.error.toString(), onRetry: _reload);
+        }
+        final meals = snapshot.data ?? [];
+        if (meals.isEmpty) {
+          return EmptyView(
+              message: 'No se encontraron recetas para "$_query".');
+        }
+        return RefreshIndicator(
+          onRefresh: _reload,
+          child: ListView.builder(
             itemCount: meals.length,
             itemBuilder: (context, index) {
               final meal = meals[index];
@@ -95,9 +113,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 onTap: () => _openDetail(meal),
               );
             },
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }

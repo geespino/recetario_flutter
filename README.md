@@ -19,9 +19,9 @@ Aplicación móvil en Flutter para buscar recetas de cocina de todo el mundo, ve
 |---|---|---|---|
 | ![Inicio](screenshots/inicio.png) | ![Detalle](screenshots/detalle.png) | ![Favoritos](screenshots/favoritos.png) | ![Ajustes](screenshots/ajustes.png) |
 
-| Cargando | Error con reintento | Búsqueda con validación |
-|---|---|---|
-| ![Carga](screenshots/carga.png) | ![Error](screenshots/error.png) | ![Validación](screenshots/validacion.png) |
+| Búsqueda "chicken" | Error sin conexión con reintento |
+|---|---|
+| ![Búsqueda](screenshots/busqueda.png) | ![Error](screenshots/error.png) |
 
 ## ✅ Funcionalidades
 

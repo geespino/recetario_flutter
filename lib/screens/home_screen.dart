@@ -6,6 +6,7 @@ import '../services/meal_service.dart';
 import '../widgets/meal_card.dart';
 import '../widgets/state_views.dart';
 import 'detail_screen.dart';
+import 'favorites_screen.dart';
 
 /// Pantalla principal: lista de recetas obtenidas de la API.
 class HomeScreen extends StatefulWidget {
@@ -45,10 +46,29 @@ class _HomeScreenState extends State<HomeScreen> {
     if (mounted) setState(() {}); // refresca el corazón de favoritos
   }
 
+  Future<void> _openFavorites() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => FavoritesScreen(favorites: widget.favorites),
+      ),
+    );
+    if (mounted) setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Recetario')),
+      appBar: AppBar(
+        title: const Text('Recetario'),
+        actions: [
+          IconButton(
+            tooltip: 'Mis favoritos',
+            icon: const Icon(Icons.favorite),
+            onPressed: _openFavorites,
+          ),
+        ],
+      ),
       body: FutureBuilder<List<Meal>>(
         future: _mealsFuture,
         builder: (context, snapshot) {

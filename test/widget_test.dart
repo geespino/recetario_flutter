@@ -1,10 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:recetario_flutter/main.dart';
+import 'package:recetario_flutter/services/favorites_service.dart';
 
 void main() {
   testWidgets('La app muestra el título Recetario', (tester) async {
-    await tester.pumpWidget(const RecetarioApp());
+    await tester.pumpWidget(RecetarioApp(favorites: FavoritesService()));
     expect(find.text('Recetario'), findsWidgets);
   });
 }

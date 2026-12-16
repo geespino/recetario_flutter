@@ -1,13 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/meal.dart';
+import '../services/favorites_service.dart';
 import '../services/meal_service.dart';
 import '../widgets/meal_card.dart';
 import '../widgets/state_views.dart';
+import 'detail_screen.dart';
 
 /// Pantalla principal: lista de recetas obtenidas de la API.
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  final FavoritesService favorites;
+
+  const HomeScreen({super.key, required this.favorites});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -28,6 +32,17 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() {
       _mealsFuture = _service.searchMeals('');
     });
+  }
+
+  /// Navega al detalle pasando la receta seleccionada.
+  Future<void> _openDetail(Meal meal) async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => DetailScreen(meal: meal, favorites: widget.favorites),
+      ),
+    );
+    if (mounted) setState(() {}); // refresca el corazón de favoritos
   }
 
   @override
@@ -54,7 +69,11 @@ class _HomeScreenState extends State<HomeScreen> {
             itemCount: meals.length,
             itemBuilder: (context, index) {
               final meal = meals[index];
-              return MealCard(meal: meal, onTap: () {});
+              return MealCard(
+                meal: meal,
+                isFavorite: widget.favorites.isFavorite(meal.id),
+                onTap: () => _openDetail(meal),
+              );
             },
           );
         },

@@ -1,13 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'screens/home_screen.dart';
+import 'services/favorites_service.dart';
 
-void main() {
-  runApp(const RecetarioApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final favorites = FavoritesService();
+  await favorites.load();
+  runApp(RecetarioApp(favorites: favorites));
 }
 
 class RecetarioApp extends StatelessWidget {
-  const RecetarioApp({super.key});
+  final FavoritesService favorites;
+
+  const RecetarioApp({super.key, required this.favorites});
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +23,7 @@ class RecetarioApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepOrange),
       ),
-      home: const HomeScreen(),
+      home: HomeScreen(favorites: favorites),
     );
   }
 }

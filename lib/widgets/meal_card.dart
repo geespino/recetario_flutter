@@ -18,9 +18,7 @@ class MealCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final subtitle = [meal.category, meal.area]
-        .whereType<String>()
-        .join(' · ');
+    final subtitle = [meal.category, meal.area].whereType<String>().join(' · ');
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -35,6 +33,18 @@ class MealCard extends StatelessWidget {
                 meal.thumbnail,
                 width: 100,
                 height: 100,
+                loadingBuilder: (context, child, progress) {
+                  if (progress == null)
+                    return child; // ya cargó: muestra la imagen
+                  return Container(
+                    width: 100,
+                    height: 100,
+                    color: theme.colorScheme.surfaceContainerHighest,
+                    child: const Center(
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                  );
+                },
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) => Container(
                   width: 100,

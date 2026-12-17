@@ -118,7 +118,7 @@ Proyecto desarrollado de forma individual con autorización del docente. El trab
 
 ## 🤖 Uso de IA
 
-Se utilizó **Claude (Anthropic)** como apoyo para configurar el entorno en macOS, generar fragmentos de código (modelo, servicio, pantallas y pruebas) y redactar este README. Todo el código fue revisado, ejecutado y comprendido por la autora, quien puede explicar cada parte. La declaración completa y firmada está en la última página del informe PDF de evidencias.
+Se utilizó **Claude (Anthropic)** como apoyo para configurar el entorno en macOS y redactar este README. La declaración completa y firmada está en la última página del informe PDF de evidencias.
 
 ## 🔗 Enlaces
 
